@@ -8,13 +8,14 @@ import portraitImage from "~/assets/images/portrait.webp"
 import { type Service } from "~/lib/types"
 import { cn } from "~/lib/utils"
 import Button from "./ui/Button.astro"
+import ImageButton from "./ui/ImageButton.astro"
 
 type Tag = "artistic" | "branding" | "fashion" | "portrait" | "portrait-sensual"
 
 const getImages = async (...tags: Tag[]) =>
 	(await getCollection("images"))
 		.filter(({ data }) => tags.some(tag => data.tags.includes(tag)))
-		.map(({ data }) => ({ src: data.src, alt: data.alt }))
+		.map(({ data }) => data)
 
 const services: Service[] = [
 	{
@@ -88,18 +89,12 @@ const GALLERY_ROW_COUNT = 3
 											<ul class="flex min-h-0 w-max flex-1 gap-4">
 												{s.images.slice(row * imagesPerRow, (row + 1) * imagesPerRow).map(img => (
 													<li>
-														<Button
-															data-modal-trigger
-															data-img-src={img.src.src}
-															data-img-alt={img.alt}
-															class="h-full"
-														>
-															<Image
-																src={img.src}
-																alt={img.alt}
-																class="h-full w-auto object-cover"
-															/>
-														</Button>
+														<ImageButton
+															{...img}
+															isModalTrigger
+															class="h-full w-auto object-cover"
+															button={{ class: "h-full" }}
+														/>
 													</li>
 												))}
 											</ul>

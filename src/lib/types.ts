@@ -4,5 +4,5 @@ export type Service = {
 	subtitle: string
 	text: string
 	thumbnail: ImageMetadata | null
-	images: { src: ImageMetadata; alt: string }[] | null
+	images: { src: ImageMetadata; alt: string; placeholder: string }[] | null
 }

@@ -3,14 +3,9 @@ import { getImage, Image } from "astro:assets"
 import { getCollection } from "astro:content"
 import Button from "./ui/Button.astro"
 import Icon from "./ui/Icon.astro"
+import ImageButton from "./ui/ImageButton.astro"
 
-const _images = await getCollection("images")
-const images = await Promise.all(
-	_images.map(async ({ data }) => ({
-		...data,
-		full: (await getImage({ src: data.src, format: "webp" })).src,
-	})),
-)
+const images = (await getCollection("images")).map(({ data }) => data)
 ---
 
 <section
@@ -21,18 +16,13 @@ const images = await Promise.all(
 >
 	<ul class="columns-2 space-y-4 md:columns-3">
 		{images.map(img => (
-			<li class="overflow-hidden bg-cover" style={`background-image: url(${img.placeholder})`}>
-				<Button data-modal-trigger data-img-src={img.full} data-img-alt={img.alt}>
-					<Image
-						data-loaded="false"
-						src={img.src}
-						alt={img.alt}
-						widths={[320, 640, 1024]}
-						sizes="(min-width: 768px) 33vw, 50vw"
-						loading="lazy"
-						class="opacity-0 transition-[scale,opacity] duration-500 hover:scale-105 data-[loaded=true]:opacity-100"
-					/>
-				</Button>
+			<li class="overflow-hidden">
+				<ImageButton
+					{...img}
+					isModalTrigger
+					widths={[320, 640, 1024]}
+					sizes="(min-width: 768px) 33vw, 50vw"
+				/>
 			</li>
 		))}
 	</ul>
@@ -52,12 +42,6 @@ const images = await Promise.all(
 	const updateHeight = () => gallery.style.setProperty("--height", `${gallery.scrollHeight}px`)
 	new ResizeObserver(updateHeight).observe(gallery.querySelector("ul")!)
 	updateHeight()
-
-	gallery.querySelectorAll("img").forEach(img => {
-		const show = () => (img.dataset.loaded = "true")
-		if (img.complete) show()
-		else img.addEventListener("load", show, { once: true })
-	})
 
 	gallery.addEventListener("click", e => {
 		const target = e.target as HTMLElement
