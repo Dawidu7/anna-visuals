@@ -88,7 +88,12 @@ const GALLERY_ROW_COUNT = 3
 											<ul class="flex min-h-0 w-max flex-1 gap-4">
 												{s.images.slice(row * imagesPerRow, (row + 1) * imagesPerRow).map(img => (
 													<li>
-														<Button class="h-full">
+														<Button
+															data-modal-trigger
+															data-img-src={img.src.src}
+															data-img-alt={img.alt}
+															class="h-full"
+														>
 															<Image
 																src={img.src}
 																alt={img.alt}
@@ -113,7 +118,10 @@ const GALLERY_ROW_COUNT = 3
 					<p>{s.text}</p>
 					{s.images && (
 						<Button data-expand class="w-full rounded-md bg-black py-2 text-center text-white">
-							Zobacz galerię ({s.images.length} zdjęć)
+							<span class="group-data-[gallery-open=true]:hidden">
+								Zobacz galerię ({s.images.length} zdjęć)
+							</span>
+							<span class="group-data-[gallery-open=false]:hidden">Ukryj galerię</span>
 						</Button>
 					)}
 				</div>

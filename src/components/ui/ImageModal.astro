@@ -1,0 +1,42 @@
+---
+import Button from "./Button.astro"
+import Icon from "./Icon.astro"
+---
+
+<dialog
+	data-image-modal
+	class="m-auto rounded-lg shadow-lg transition-[opacity,scale,display,overlay] transition-discrete duration-300 ease-in-out backdrop:bg-black/50 backdrop:backdrop-blur-xs open:scale-100 open:opacity-100 starting:open:scale-90 starting:open:opacity-0"
+>
+	<img data-modal-img src="" alt="" class="max-h-[90dvh] max-w-[90dvh] object-contain" />
+	<Button class="absolute top-4 right-4" data-modal-close>
+		<Icon name="close" class="size-10 text-white" />
+	</Button>
+</dialog>
+
+<script>
+	const modal = document.querySelector<HTMLDialogElement>("[data-image-modal]")!
+	const modalImg = modal.querySelector<HTMLImageElement>("[data-modal-img]")!
+
+	modal.addEventListener("close", () => {
+		modalImg.src = ""
+		modalImg.alt = ""
+	})
+
+	modal
+		.querySelector<HTMLButtonElement>("[data-modal-close]")!
+		.addEventListener("click", () => modal.close())
+
+	document.addEventListener("click", e => {
+		const target = e.target as HTMLElement
+
+		const trigger = target.closest<HTMLButtonElement>("[data-modal-trigger]")
+		if (trigger) {
+			modalImg.src = trigger.dataset.imgSrc!
+			modalImg.alt = trigger.dataset.imgAlt!
+
+			modal.showModal()
+		}
+
+		if (target instanceof HTMLDialogElement && target.open) target.close()
+	})
+</script>
