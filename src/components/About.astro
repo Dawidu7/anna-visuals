@@ -1,21 +1,44 @@
-<section id="about" class="space-y-6 px-4 text-center" tabindex="-1">
-	<h2 class="text-4xl font-semibold uppercase">O MNIE</h2>
-	<div class="mx-auto max-w-2xl space-y-4">
-		<p class="">
-			Za Anna Visuals stoi kobieta, która przez lata odkładała swoje marzenia na później, aż w końcu
-			postanowiła dać im szansę. Fotografia stała się dla mnie czymś znacznie więcej niż pracą – to
-			sposób, w jaki patrzę na ludzi, emocje i otaczający mnie świat. Najbardziej lubię te chwile, w
-			których z pozornie zwyczajnych momentów powstaje coś wyjątkowego. W pewnym momencie przestałam
-			odkładać marzenia na później i zaczęłam działać. Od kilku lat tworzę przestrzeń do
-			fotograficznych spotkań, pomagam rozwijać portfolio, nawiązywać kontakty i budować relacje w
-			środowisku fotograficznym. Współtworzę również studio fotograficzne w Bielsku-Białej –
-			miejsce, które łączy ludzi, inspiracje i pasje. Organizujemy tu spotkania fotograficzne,
-			warsztaty, mentoringi i różnorodne wydarzenia, które dają przestrzeń do rozwoju, wymiany
-			doświadczeń i wspólnego tworzenia.
-		</p>
+<section id="about" class="px-4" tabindex="-1">
+	<div class="mx-auto max-w-3xl space-y-10">
+		<h2 class="text-center text-4xl font-semibold uppercase">O mnie</h2>
+		<div class="text-center">
+			<span
+				aria-hidden="true"
+				class="block h-14 font-serif text-8xl leading-none text-neutral-300 select-none"
+			>
+				“
+			</span>
+			<p class="text-2xl font-medium text-balance md:text-3xl">
+				Za Anna Visuals stoi kobieta, która przez lata odkładała swoje marzenia na później, aż w
+				końcu postanowiła dać im szansę.
+			</p>
+		</div>
+		<div class="mx-auto max-w-prose space-y-5 text-left">
+			<p>
+				Fotografia stała się dla mnie czymś znacznie więcej niż pracą – to sposób, w jaki patrzę na
+				ludzi, emocje i otaczający mnie świat. Najbardziej lubię te chwile, w których z pozornie
+				zwyczajnych momentów powstaje coś wyjątkowego.
+			</p>
+			<p>
+				W pewnym momencie przestałam odkładać marzenia na później i zaczęłam działać. Od kilku lat
+				tworzę przestrzeń do fotograficznych spotkań, pomagam rozwijać portfolio, nawiązywać
+				kontakty i budować relacje w środowisku fotograficznym.
+			</p>
+			<p>
+				Współtworzę również studio fotograficzne w Bielsku-Białej – miejsce, które łączy ludzi,
+				inspiracje i pasje. Organizujemy tu spotkania fotograficzne, warsztaty, mentoringi i
+				różnorodne wydarzenia, które dają przestrzeń do rozwoju, wymiany doświadczeń i wspólnego
+				tworzenia.
+			</p>
+		</div>
+		<ul role="list" class="flex flex-wrap justify-center gap-2 text-sm tracking-widest uppercase">
+			{["Spotkania", "Warsztaty", "Mentoringi", "Wydarzenia"].map(item => (
+				<li class="rounded-full border border-neutral-950 px-4 py-1">{item}</li>
+			))}
+		</ul>
 		<a
 			href="#contact"
-			class="block rounded-md py-2 text-xl font-semibold transition-[background-color] hover:bg-black/10 motion-reduce:transition-none"
+			class="mx-auto block w-fit rounded-md bg-neutral-950 px-8 py-3 text-xl font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
 		>
 			Poznajmy się
 		</a>
