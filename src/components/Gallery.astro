@@ -10,25 +10,24 @@ const images = (await getCollection("images")).map(({ data }) => data)
 
 <section
 	data-expanded="false"
+	aria-label="Galeria"
 	id="gallery"
-	class="group relative mx-auto max-h-dvh max-w-5xl overflow-hidden px-4 pb-12 transition-[max-height] duration-500 ease-in-out data-[expanded=true]:max-h-(--height)"
+	class="group relative mx-auto max-h-dvh max-w-5xl overflow-hidden px-4 pb-12 transition-[max-height] duration-500 ease-in-out data-[expanded=true]:max-h-(--height) motion-reduce:transition-none"
 	tabindex="-1"
 >
-	<ul class="columns-2 space-y-4 md:columns-3">
+	<h2 class="sr-only">Portfolio</h2>
+	<ul id="gallery-list" class="columns-2 space-y-4 md:columns-3">
 		{images.map(img => (
 			<li class="overflow-hidden">
-				<ImageButton
-					{...img}
-					isModalTrigger
-					widths={[320, 640, 1024]}
-					sizes="(min-width: 768px) 33vw, 50vw"
-				/>
+				<ImageButton {...img} widths={[320, 640, 1024]} sizes="(min-width: 768px) 33vw, 50vw" />
 			</li>
 		))}
 	</ul>
 	<div class="pointer-events-none absolute inset-x-0 bottom-0 grid h-48 place-items-center bg-linear-to-t from-white to-transparent group-data-[expanded=true]:opacity-0" />
 	<Button
 		data-collapse-button
+		aria-expanded="false"
+		aria-controls="gallery-list"
 		class="absolute inset-x-0 bottom-3 mx-auto flex items-center justify-center gap-2"
 	>
 		<span class="group-data-[expanded=true]:hidden">Więcej</span>
@@ -39,17 +38,34 @@ const images = (await getCollection("images")).map(({ data }) => data)
 
 <script>
 	const gallery = document.querySelector<HTMLElement>("#gallery")!
+	const button = gallery.querySelector<HTMLButtonElement>("[data-collapse-button]")!
+	const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)")
+
 	const updateHeight = () => gallery.style.setProperty("--height", `${gallery.scrollHeight}px`)
 	new ResizeObserver(updateHeight).observe(gallery.querySelector("ul")!)
 	updateHeight()
 
-	gallery.addEventListener("click", e => {
-		const target = e.target as HTMLElement
+	const setExpanded = (expanded: boolean) => {
+		gallery.dataset.expanded = String(expanded)
+		button.setAttribute("aria-expanded", String(expanded))
+	}
 
-		if (target.closest("[data-collapse-button]")) {
-			const isOpen = gallery.dataset.expanded === "true"
-			gallery.dataset.expanded = String(!isOpen)
-			if (isOpen) gallery.scrollIntoView({ behavior: "smooth" })
+	gallery.addEventListener("click", e => {
+		if (!(e.target as HTMLElement).closest("[data-collapse-button]")) return
+
+		const isOpen = gallery.dataset.expanded === "true"
+		setExpanded(!isOpen)
+		if (isOpen) gallery.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" })
+	})
+
+	gallery.addEventListener("focusin", e => {
+		const target = e.target as HTMLElement
+		if (
+			gallery.dataset.expanded === "false" &&
+			!button.contains(target) &&
+			target.matches(":focus-visible")
+		) {
+			setExpanded(true)
 		}
 	})
 </script>

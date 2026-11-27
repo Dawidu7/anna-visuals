@@ -7,7 +7,6 @@ import Button from "./Button.astro"
 type Props = ComponentProps<typeof Image> & {
 	src: ImageMetadata
 	placeholder: string
-	isModalTrigger?: boolean
 	button?: ComponentProps<typeof Button>
 }
 
@@ -15,21 +14,19 @@ const {
 	src,
 	alt,
 	placeholder,
-	isModalTrigger = false,
 	class: className,
 	button: { class: btnClass, ...btnProps } = {},
 	...props
 } = Astro.props
 
-const imgFull = isModalTrigger ? (await getImage({ src, format: "webp" })).src : null
+const imgFull = (await getImage({ src, format: "webp" })).src
 ---
 
 <Button
-	{...(isModalTrigger && {
-		"data-modal-trigger": true,
-		"data-img-src": imgFull,
-		"data-img-alt": alt,
-	})}
+	data-modal-trigger="true"
+	data-img-src={imgFull}
+	data-img-alt={alt}
+	aria-haspopup="true"
 	class={cn("bg-cover", btnClass)}
 	style={`background-image: url(${placeholder})`}
 	{...btnProps}
@@ -40,7 +37,7 @@ const imgFull = isModalTrigger ? (await getImage({ src, format: "webp" })).src :
 		alt={alt}
 		loading="lazy"
 		class={cn(
-			"opacity-0 transition-[scale,opacity] duration-500 hover:scale-105 data-[loaded=true]:opacity-100",
+			"opacity-0 transition-[scale,opacity] duration-500 hover:scale-105 data-[loaded=true]:opacity-100 motion-reduce:transition-none motion-reduce:hover:scale-100",
 			className,
 		)}
 		{...props}
@@ -54,3 +51,11 @@ const imgFull = isModalTrigger ? (await getImage({ src, format: "webp" })).src :
 		else img.addEventListener("load", show, { once: true })
 	})
 </script>
+
+<noscript>
+	<style>
+		img[data-loaded="false"] {
+			opacity: 1;
+		}
+	</style>
+</noscript>

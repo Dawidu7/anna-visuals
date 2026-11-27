@@ -12,15 +12,21 @@ import Layout from "~/layouts/Layout.astro"
 ---
 
 <Layout title="Anna Visuals">
+	<a
+		href="#main"
+		class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:bg-white focus:px-4 focus:py-2 focus:outline-2 focus:outline-offset-2"
+	>
+		Przejdź do treści
+	</a>
 	<Navbar />
-	<main class="space-y-8">
+	<main id="main" tabindex="-1" class="space-y-8">
 		<Hero />
 		<About />
 		<Divider class="mx-auto max-w-6xl" />
 		<Gallery />
 		<Services />
 		<Contact />
-		<ImageModal />
 	</main>
 	<Footer />
+	<ImageModal />
 </Layout>

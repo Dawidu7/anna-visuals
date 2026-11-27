@@ -12,7 +12,7 @@ const { label, items } = Astro.props
 <div class="space-y-1">
 	<h3 class="uppercase">{label}</h3>
 	<slot />
-	<ul class="flex gap-2 max-sm:flex-col">
+	<ul role="list" class="flex gap-2 max-sm:flex-col">
 		{items.map(({ label, ...props }) => (
 			<li class="flex-1">
 				<ContactButton {...props}>{label}</ContactButton>

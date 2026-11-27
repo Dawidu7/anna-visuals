@@ -7,6 +7,10 @@ type Props = HTMLAttributes<"button">
 const { type, class: className, ...props } = Astro.props
 ---
 
-<button type={type ?? "button"} class={cn("cursor-pointer", className)} {...props}>
+<button
+	type={type ?? "button"}
+	class={cn("cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2", className)}
+	{...props}
+>
 	<slot />
 </button>

@@ -5,10 +5,15 @@ import Icon from "./Icon.astro"
 
 <dialog
 	data-image-modal
-	class="m-auto rounded-lg shadow-lg transition-[opacity,scale,display,overlay] transition-discrete duration-300 ease-in-out backdrop:bg-black/50 backdrop:backdrop-blur-xs open:scale-100 open:opacity-100 starting:open:scale-90 starting:open:opacity-0"
+	aria-label="Image preview"
+	class="m-auto rounded-lg shadow-lg transition-[opacity,scale,display,overlay] transition-discrete duration-300 ease-in-out backdrop:bg-black/50 backdrop:backdrop-blur-xs open:scale-100 open:opacity-100 motion-reduce:transition-none starting:open:scale-90 starting:open:opacity-0"
 >
 	<img data-modal-img src="" alt="" class="max-h-[90dvh] max-w-[90dvh] object-contain" />
-	<Button class="absolute top-4 right-4" data-modal-close>
+	<Button
+		data-modal-close
+		aria-label="Close"
+		class="absolute top-4 right-4 rounded-full bg-black/60 p-1 focus-visible:outline-white"
+	>
 		<Icon name="close" class="size-10 text-white" />
 	</Button>
 </dialog>

@@ -15,42 +15,62 @@ const liClass =
 ---
 
 <nav
-	class="group sticky top-0 z-50 bg-white px-4 py-4"
 	data-dropdown-open="false"
 	data-menu-open="false"
+	aria-label="Główna"
+	class="group sticky top-0 z-50 bg-white px-4 py-4"
 >
 	<div class="mx-auto flex max-w-5xl items-center justify-between">
 		<a href="#hero" class="text-lg font-semibold">
 			Anna Visuals
 		</a>
-		<Button class="sm:hidden" data-menu-trigger>
+		<Button
+			data-menu-trigger
+			aria-label="Menu"
+			aria-expanded="false"
+			aria-control="nav-menu"
+			class="sm:hidden"
+		>
 			<Icon name="hamburger" class="size-6" />
 		</Button>
-		<ul class="hidden gap-8 group-data-[menu-open=true]:flex max-sm:fixed max-sm:inset-0 max-sm:flex-col max-sm:items-end max-sm:gap-12 max-sm:overflow-y-auto max-sm:overscroll-contain max-sm:bg-black/50 max-sm:px-12 max-sm:py-10 max-sm:text-5xl max-sm:font-semibold max-sm:text-white max-sm:backdrop-blur-md sm:flex">
+		<ul
+			id="nav-menu"
+			class="hidden gap-8 group-data-[menu-open=true]:flex max-sm:fixed max-sm:inset-0 max-sm:flex-col max-sm:items-end max-sm:gap-12 max-sm:overflow-y-auto max-sm:overscroll-contain max-sm:bg-black/80 max-sm:px-12 max-sm:py-10 max-sm:text-5xl max-sm:font-semibold max-sm:text-white max-sm:backdrop-blur-md sm:flex"
+		>
 			<li class={`sm:hidden ${liClass}`} style="--i: 0">
-				<Button data-menu-close>
+				<Button data-menu-close aria-label="Zamknij menu">
 					<Icon name="close" class="size-12" />
 				</Button>
 			</li>
 			<li class={liClass} style="--i: 1">
-				<a href="#about">O mnie</a>
+				<a href="#about" class="focus-visible:outline-2 focus-visible:outline-offset-2">
+					O mnie
+				</a>
 			</li>
 			<li class={liClass} style="--i: 2">
-				<a href="#gallery">Portfolio</a>
+				<a href="#gallery" class="focus-visible:outline-2 focus-visible:outline-offset-2">
+					Portfolio
+				</a>
 			</li>
 			<li class={`relative ${liClass}`} style="--i: 3">
-				<Button class="ml-auto flex items-center gap-2" data-dropdown-trigger>
+				<Button
+					data-dropdown-trigger
+					aria-expanded="false"
+					aria-controls="nav-dropdown"
+					class="ml-auto flex items-center gap-2"
+				>
 					Oferta
 					<Icon
 						name="chevron"
-						class="size-12 transition-transform group-data-[dropdown-open=true]:rotate-180 sm:size-4"
+						class="size-12 transition-transform group-data-[dropdown-open=true]:rotate-180 motion-reduce:transition-none sm:size-4"
 					/>
 				</Button>
-				<div class="invisible right-0 mt-2 grid w-max grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-300 ease-in-out group-data-[dropdown-open=true]:visible group-data-[dropdown-open=true]:grid-rows-[1fr] sm:absolute sm:rounded-md sm:shadow-lg">
+				<div class="invisible right-0 mt-2 grid w-max grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-300 ease-in-out group-data-[dropdown-open=true]:visible group-data-[dropdown-open=true]:grid-rows-[1fr] motion-reduce:transition-none sm:absolute sm:rounded-md sm:shadow-lg">
 					<div class="overflow-hidden sm:rounded-md">
 						<ul
-							class="text-nowrap max-sm:text-right max-sm:text-2xl sm:bg-white"
 							data-dropdown-menu
+							id="nav-dropdown"
+							class="text-nowrap max-sm:text-right max-sm:text-2xl sm:bg-white"
 						>
 							{dropdownItems.map(({ href, label }) => (
 								<li>
@@ -64,7 +84,9 @@ const liClass =
 				</div>
 			</li>
 			<li class={liClass} style="--i: 4">
-				<a href="#contact">Kontakt</a>
+				<a href="#contact" class="focus-visible:outline-2 focus-visible:outline-offset-2">
+					Kontakt
+				</a>
 			</li>
 		</ul>
 	</div>
@@ -72,21 +94,69 @@ const liClass =
 
 <script>
 	const nav = document.querySelector("nav")!
+	const menu = nav.querySelector<HTMLElement>("#nav-menu")!
+	const menuTrigger = nav.querySelector<HTMLButtonElement>("[data-menu-trigger]")!
+	const menuClose = nav.querySelector<HTMLButtonElement>("[data-menu-close]")!
+	const dropdownTrigger = nav.querySelector<HTMLButtonElement>("[data-dropdown-trigger]")!
+	const isMobile = matchMedia("(max-width: 639px)")
+
+	const setMenu = (open: boolean) => {
+		nav.dataset.menuOpen = String(open)
+		menu.setAttribute("aria-expanded", String(open))
+	}
+	const setDropdown = (open: boolean) => {
+		nav.dataset.dropdownOpen = String(open)
+		dropdownTrigger.setAttribute("aria-expanded", String(open))
+	}
 
 	nav.addEventListener("click", e => {
 		const target = e.target as HTMLElement
 
 		if (target.closest("[data-dropdown-trigger]")) {
-			nav.dataset.dropdownOpen = String(nav.dataset.dropdownOpen === "false")
+			setDropdown(nav.dataset.dropdownOpen === "false")
 		}
 
 		if (target.closest("[data-menu-trigger]")) {
-			nav.dataset.menuOpen = "true"
+			setMenu(true)
+			menuClose.focus()
 		}
 
-		if (target.closest("[data-menu-close], a")) {
-			nav.dataset.menuOpen = "false"
-			nav.dataset.dropdownOpen = "false"
+		if (target.closest("[data-menu-close]")) {
+			setMenu(false)
+			setDropdown(false)
+			menuTrigger.focus()
+		} else if (target.closest("a")) {
+			setMenu(false)
+			setDropdown(false)
+		}
+	})
+
+	nav.addEventListener("keydown", e => {
+		if (e.key === "Escape") {
+			if (nav.dataset.dropdownOpen === "true") {
+				setDropdown(false)
+				dropdownTrigger.focus()
+			} else if (nav.dataset.menuOpen === "true" && isMobile.matches) {
+				setMenu(false)
+				menuTrigger.focus()
+			}
+			return
+		}
+
+		if (e.key === "Tab" && isMobile.matches && nav.dataset.menuOpen === "true") {
+			const focusable = [...menu.querySelectorAll<HTMLElement>("a[href], button")].filter(el =>
+				el.checkVisibility({ visibilityProperty: true }),
+			)
+			const first = focusable[0]
+			const last = focusable[focusable.length - 1]
+
+			if (e.shiftKey && document.activeElement === first) {
+				e.preventDefault()
+				last.focus()
+			} else if (!e.shiftKey && document.activeElement === last) {
+				e.preventDefault()
+				first.focus()
+			}
 		}
 	})
 
@@ -98,7 +168,7 @@ const liClass =
 			!target.closest("[data-dropdown-menu]") &&
 			!target.closest("[data-dropdown-trigger]")
 		) {
-			nav.dataset.dropdownOpen = "false"
+			setDropdown(false)
 		}
 	})
 </script>

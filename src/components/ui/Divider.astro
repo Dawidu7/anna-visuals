@@ -11,6 +11,7 @@ const { orientation = "horizontal", class: className, ...props } = Astro.props
 
 <hr
 	aria-hidden="true"
+	aria-orientation={orientation}
 	class={cn(
 		"shrink-0 bg-current/20",
 		orientation === "horizontal" ? "h-px w-full" : "h-full w-px",

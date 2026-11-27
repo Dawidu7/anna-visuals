@@ -5,8 +5,8 @@ import Icon from "./ui/Icon.astro"
 
 const variants = {
 	instagram: "bg-linear-to-tr from-[#f58529] via-[#dd2a7b] to-[#515bd4] text-white",
-	whatsapp: "bg-linear-to-tr from-[#128c7e] to-[#25D366] text-white",
-	phone: "bg-linear-to-tr from-[#64c35f] to-[#87f082] text-white",
+	phone: "bg-linear-to-tr from-[#1f7a1f] to-[#2e9e2e] text-white",
+	whatsapp: "bg-linear-to-tr from-[#075e54] to-[#128c7e] text-white",
 }
 
 export type ContactVariant = keyof typeof variants
@@ -23,13 +23,14 @@ const { class: className, variant, ...props } = Astro.props
 	target={variant === "phone" ? undefined : "_blank"}
 	rel={variant === "phone" ? undefined : "noopener noreferrer"}
 	class={cn(
-		"flex w-full items-center justify-between gap-2 rounded-md px-4 py-3 shadow-md",
+		"flex w-full items-center justify-between gap-2 rounded-md px-4 py-3 shadow-md focus-visible:outline-2 focus-visible:outline-offset-2",
 		variants[variant],
 		className,
 	)}
 	{...props}
 >
 	<slot />
+	{variant !== "phone" && <span class="sr-only"> (otwiera się w nowej karcie)</span>}
 	{variant === "phone" ? (
 		<Icon name="phone" class="size-5" fill="currentColor" />
 	) : (
