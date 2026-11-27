@@ -28,7 +28,7 @@ const liClass =
 			data-menu-trigger
 			aria-label="Menu"
 			aria-expanded="false"
-			aria-control="nav-menu"
+			aria-controls="nav-menu"
 			class="sm:hidden"
 		>
 			<Icon name="hamburger" class="size-6" />
@@ -65,16 +65,19 @@ const liClass =
 						class="size-12 transition-transform group-data-[dropdown-open=true]:rotate-180 motion-reduce:transition-none sm:size-4"
 					/>
 				</Button>
-				<div class="invisible right-0 mt-2 grid w-max grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-300 ease-in-out group-data-[dropdown-open=true]:visible group-data-[dropdown-open=true]:grid-rows-[1fr] motion-reduce:transition-none sm:absolute sm:rounded-md sm:shadow-lg">
-					<div class="overflow-hidden sm:rounded-md">
+				<div class="invisible mt-3 grid w-max grid-rows-[0fr] transition-[grid-template-rows,visibility,opacity,translate] duration-300 ease-in-out group-data-[dropdown-open=true]:visible group-data-[dropdown-open=true]:grid-rows-[1fr] motion-reduce:transition-none sm:absolute sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1 sm:rounded-xl sm:opacity-0 sm:shadow-xl sm:ring-1 sm:ring-neutral-950/10 sm:group-data-[dropdown-open=true]:translate-y-0 sm:group-data-[dropdown-open=true]:opacity-100">
+					<div class="overflow-hidden sm:rounded-xl">
 						<ul
 							data-dropdown-menu
 							id="nav-dropdown"
-							class="text-nowrap max-sm:text-right max-sm:text-2xl sm:bg-white"
+							class="text-nowrap max-sm:text-right max-sm:text-2xl sm:bg-white sm:p-1.5"
 						>
 							{dropdownItems.map(({ href, label }) => (
 								<li>
-									<a href={href} class="block rounded px-3 py-1.5 hover:bg-black/10">
+									<a
+										href={href}
+										class="block rounded-lg px-3 py-1.5 -outline-offset-2 hover:bg-neutral-100 focus-visible:outline-2"
+									>
 										{label}
 									</a>
 								</li>
@@ -102,7 +105,7 @@ const liClass =
 
 	const setMenu = (open: boolean) => {
 		nav.dataset.menuOpen = String(open)
-		menu.setAttribute("aria-expanded", String(open))
+		menuTrigger.setAttribute("aria-expanded", String(open))
 	}
 	const setDropdown = (open: boolean) => {
 		nav.dataset.dropdownOpen = String(open)
@@ -157,6 +160,17 @@ const liClass =
 				e.preventDefault()
 				first.focus()
 			}
+		}
+	})
+
+	nav.addEventListener("focusout", e => {
+		const next = e.relatedTarget as Node | null
+		if (
+			nav.dataset.dropdownOpen === "true" &&
+			next &&
+			!dropdownTrigger.parentElement!.contains(next)
+		) {
+			setDropdown(false)
 		}
 	})
 
