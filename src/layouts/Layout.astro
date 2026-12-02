@@ -1,11 +1,19 @@
 ---
 import "~/styles/global.css"
+import heroImage from "~/assets/images/hero.webp"
 
 type Props = {
 	title: string
+	description?: string
 }
 
-const { title } = Astro.props
+const {
+	title,
+	description = "Anna Visuals – fotografia modowa, portretowa, wizerunkowa i artystyczna. Sesje dla marek, par i osób prywatnych w Bielsku-Białej. Napisz i stwórzmy coś razem.",
+} = Astro.props
+
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const ogImage = new URL(heroImage.src, Astro.site)
 ---
 
 <html lang="pl" class="scroll-pt-15 motion-safe:scroll-smooth">
@@ -15,6 +23,17 @@ const { title } = Astro.props
 		<title>{title}</title>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical.href} />
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="pl_PL" />
+		<meta property="og:site_name" content="Anna Visuals" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
 	</head>
 	<body class="min-h-dvh text-neutral-900">
 		<slot />
